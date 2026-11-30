@@ -20,14 +20,14 @@ function ListGrid({ items, emptyLabel, type }) {
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {items.map((item, index) => (
         <motion.div key={`${item.title || item.label}-${index}`} variants={fadeUp} className="glass rounded-lg p-6">
-          <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-cyan-300/10 text-cyan-200">
+          <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-accent-300/10 text-accent-200">
             <Icon size={20} />
           </div>
           <p className="text-lg font-bold text-white">{item.title || item.label}</p>
-          {item.issuer && <p className="mt-2 text-sm text-cyan-100">{item.issuer}</p>}
+          {item.issuer && <p className="mt-2 text-sm text-accent-100">{item.issuer}</p>}
           {item.description && <p className="mt-4 leading-7 text-slate-300">{item.description}</p>}
           {item.url && (
-            <a className="mt-5 inline-flex text-sm font-semibold text-cyan-200 hover:text-white" href={item.url}>
+            <a className="mt-5 inline-flex text-sm font-semibold text-accent-200 hover:text-white" href={item.url}>
               View profile
             </a>
           )}

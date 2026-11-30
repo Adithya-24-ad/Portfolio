@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { fadeUp, stagger, viewport } from '../utils/animation';
 
-export default function Section({ id, eyebrow, className = '', children }) {
+export default function Section({ id, eyebrow, title, className = '', children }) {
   return (
     <motion.section
       id={id}
@@ -12,8 +12,11 @@ export default function Section({ id, eyebrow, className = '', children }) {
       viewport={viewport}
       variants={stagger}
     >
-      <motion.div variants={fadeUp} className="mb-10 max-w-3xl">
-        <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">{eyebrow}</h2>
+      <motion.div variants={fadeUp} className="section-heading mb-10 max-w-3xl">
+        <p className="section-heading__eyebrow">{eyebrow}</p>
+        {title && (
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">{title}</h2>
+        )}
       </motion.div>
       {children}
     </motion.section>

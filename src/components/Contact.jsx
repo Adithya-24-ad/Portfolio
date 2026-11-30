@@ -39,13 +39,13 @@ export default function Contact() {
     <Section id="contact" eyebrow="Contact" title="Start a conversation.">
       <div className="grid gap-6 lg:grid-cols-[.9fr_1.1fr]">
         <motion.div variants={fadeUp} className="glass rounded-lg p-6">
-          <p className="text-base font-semibold uppercase tracking-[0.18em] text-cyan-200">Contact Details</p>
+          <p className="text-base font-semibold uppercase tracking-[0.18em] text-accent-200">Contact Details</p>
           <div className="mt-6 space-y-3">
             {contactItems.map((item) => {
               const Icon = item.icon;
               const inner = (
                 <span className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 p-4">
-                  <Icon className="shrink-0 text-cyan-300" size={18} />
+                  <Icon className="shrink-0 text-accent-300" size={18} />
                   <span className="min-w-0 break-words text-sm text-slate-200">{item.value}</span>
                 </span>
               );
@@ -95,11 +95,11 @@ export default function Contact() {
             />
             {errors.message && <span className="mt-2 block text-sm text-red-300">{errors.message}</span>}
           </label>
-          <button className="focus-ring mt-5 inline-flex items-center gap-2 rounded-md bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-200">
+          <button className="focus-ring mt-5 inline-flex items-center gap-2 rounded-md bg-accent-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-accent-200">
             <Send size={18} />
             Send Message
           </button>
-          {sent && <p className="mt-4 text-sm text-cyan-100">Your email app has been opened.</p>}
+          {sent && <p className="mt-4 text-sm text-accent-100">Your email app has been opened.</p>}
         </motion.form>
       </div>
     </Section>

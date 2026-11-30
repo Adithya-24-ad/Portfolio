@@ -15,6 +15,10 @@ npm run dev
 npm run build
 ```
 
+## Deploy to GitHub Pages
+
+The `main` branch deploys automatically to GitHub Pages. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The portfolio will then be available at `https://adithya-24-ad.github.io/Portfolio/`.
+
 ## Content
 
-Portfolio content is managed in `src/utils/profile.js`. Resume download is served from `public/My_Resume.docx`.
+Portfolio content is managed in `src/utils/profile.js`. The current resume PDF is served from `public/Adithya_V_Resume.pdf`.

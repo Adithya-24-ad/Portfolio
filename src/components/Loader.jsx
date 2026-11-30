@@ -13,11 +13,11 @@ export default function Loader({ loading }) {
         >
           <div className="text-center">
             <motion.div
-              className="mx-auto mb-5 h-16 w-16 rounded-full border border-cyan-200/30 border-t-cyan-200"
+              className="mx-auto mb-5 h-16 w-16 rounded-full border border-accent-200/30 border-t-accent-200"
               animate={{ rotate: 360 }}
               transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
             />
-            <p className="text-sm font-semibold uppercase tracking-[0.32em] text-cyan-100">
+            <p className="text-sm font-semibold uppercase tracking-[0.32em] text-accent-100">
               Adithya V
             </p>
           </div>

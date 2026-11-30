@@ -1,19 +1,70 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowDown, FileDown, Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import {
+  Activity,
+  ArrowDown,
+  ArrowRight,
+  BrainCircuit,
+  Database,
+  FileDown,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+} from 'lucide-react';
 import { useTypewriter } from '../hooks/useTypewriter';
 import { profile } from '../utils/profile';
 
-const typeWords = ['AI & Data Science', 'Modern Web Experiences'];
+const typeWords = ['Data Science', 'Predictive Analytics', 'Computer Vision'];
 
-export default function Hero() {
+function OrbitScene() {
+  const reduceMotion = useReducedMotion();
+  const animate = reduceMotion ? undefined : { rotate: 360 };
+  const slowOrbit = reduceMotion ? undefined : { duration: 32, repeat: Infinity, ease: 'linear' };
+  const fastOrbit = reduceMotion ? undefined : { duration: 22, repeat: Infinity, ease: 'linear' };
+
+  return (
+    <div className="orbit-scene" aria-hidden="true">
+      <div className="orbit-scene__grid" />
+      <motion.div className="orbit-track orbit-track--outer" animate={animate} transition={slowOrbit}>
+        <span className="orbit-node orbit-node--lime" />
+      </motion.div>
+      <motion.div
+        className="orbit-track orbit-track--inner"
+        animate={reduceMotion ? undefined : { rotate: -360 }}
+        transition={fastOrbit}
+      >
+        <span className="orbit-node orbit-node--coral" />
+      </motion.div>
+      <motion.div
+        className="orbit-core"
+        animate={reduceMotion ? undefined : { y: [0, -8, 0], rotate: [0, 3, 0] }}
+        transition={reduceMotion ? undefined : { duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        <BrainCircuit size={42} strokeWidth={1.4} />
+      </motion.div>
+      <motion.div className="orbit-float orbit-float--data" animate={reduceMotion ? undefined : { y: [0, -7, 0] }} transition={reduceMotion ? undefined : { duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
+        <Database size={16} />
+        <span>DATA</span>
+      </motion.div>
+      <motion.div className="orbit-float orbit-float--signal" animate={reduceMotion ? undefined : { y: [0, 6, 0] }} transition={reduceMotion ? undefined : { duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}>
+        <Activity size={16} />
+        <span>SIGNAL</span>
+      </motion.div>
+      <span className="orbit-scene__index">FIELD STUDY / 01</span>
+      <span className="orbit-scene__caption">From raw signals to useful insight</span>
+    </div>
+  );
+}
+
+export default function Hero({ onNavigate }) {
   const typed = useTypewriter(typeWords);
 
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden bg-mesh px-5 pb-16 pt-32 sm:px-8 lg:px-10">
+    <section className="hero-stage relative flex min-h-screen items-center overflow-hidden bg-mesh px-5 pb-16 pt-32 sm:px-8 lg:px-10">
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] bg-[size:72px_72px] opacity-20" />
       <motion.div
-        className="absolute right-10 top-28 hidden h-72 w-72 rounded-full border border-cyan-200/20 lg:block"
+        className="absolute right-10 top-28 hidden h-72 w-72 rounded-full border border-accent-300/20 lg:block"
         animate={{ rotate: 360 }}
         transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
         aria-hidden="true"
@@ -24,24 +75,32 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.35 }}
         >
-          <p className="mb-5 inline-flex rounded-full border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-sm font-semibold text-cyan-100">
+          <p className="hero-kicker mb-5 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold">
+            <span className="hero-kicker__pulse" aria-hidden="true" />
             {profile.title}
           </p>
           <h1 className="max-w-4xl text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
             {profile.name}
             <span className="mt-3 block min-h-[1.2em] text-gradient">{typed}</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">{profile.intro}</p>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200">{profile.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              className="focus-ring inline-flex items-center gap-2 rounded-md bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-200"
-              href="#contact"
+              className="focus-ring action-primary inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-bold transition hover:-translate-y-0.5"
+              href={`mailto:${profile.email}`}
             >
               <Mail size={18} />
-              Contact Me
+              Start a conversation
             </a>
+            <button
+              className="focus-ring inline-flex items-center gap-2 rounded-md border border-white/20 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
+              onClick={() => onNavigate('Projects')}
+            >
+              Explore projects
+              <ArrowRight size={17} />
+            </button>
             <a
-              className="focus-ring inline-flex items-center gap-2 rounded-md border border-white/15 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
+              className="focus-ring inline-flex items-center gap-2 rounded-md border border-white/20 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
               href={profile.socials.find((item) => item.label === 'GitHub')?.url}
               target="_blank"
               rel="noreferrer"
@@ -50,71 +109,74 @@ export default function Hero() {
               GitHub
             </a>
             {profile.resumeUrl && (
-              <a
-                className="focus-ring inline-flex items-center gap-2 rounded-md border border-cyan-300/25 px-5 py-3 text-sm font-bold text-cyan-100 transition hover:-translate-y-0.5 hover:bg-cyan-300/10"
-                href={profile.resumeUrl}
-                download
+              <button
+                className="focus-ring inline-flex items-center gap-2 rounded-md border border-accent-300/35 px-5 py-3 text-sm font-bold text-accent-100 transition hover:-translate-y-0.5 hover:bg-accent-300/10"
+                onClick={() => onNavigate('Resume')}
               >
                 <FileDown size={18} />
-                Resume
-              </a>
+                View resume
+              </button>
             )}
           </div>
-          <div className="mt-8 flex flex-wrap gap-4 text-sm text-slate-300">
+          <div className="mt-8 flex flex-wrap gap-4 text-sm text-slate-200">
             <span className="inline-flex items-center gap-2">
-              <MapPin size={16} className="text-cyan-300" />
+              <MapPin size={16} className="text-accent-300" />
               {profile.location}
             </span>
             <a className="inline-flex items-center gap-2 hover:text-white" href={profile.socials[0].url}>
-              <Linkedin size={16} className="text-cyan-300" />
+              <Linkedin size={16} className="text-accent-300" />
               LinkedIn
             </a>
+          </div>
+          <div className="hero-path mt-10">
+            <p className="hero-path__label">Choose your path</p>
+            <div className="mt-3 grid gap-2 sm:grid-cols-3">
+              {[
+                { label: 'My story', section: 'About', number: '01' },
+                { label: 'What I do', section: 'Skills', number: '02' },
+                { label: 'Selected work', section: 'Projects', number: '03' },
+              ].map((item) => (
+                <button
+                  className="focus-ring hero-path__link"
+                  key={item.section}
+                  onClick={() => onNavigate(item.section)}
+                >
+                  <span>{item.number}</span>
+                  <strong>{item.label}</strong>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
           </div>
         </motion.div>
 
         <motion.div
-          className="glass relative min-h-[420px] overflow-hidden rounded-lg p-6"
+          className="hero-card glass relative min-h-[520px] overflow-hidden rounded-lg p-6 sm:p-8"
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.5 }}
         >
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-300 to-blue-500" />
-          <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-red-400" />
-            <span className="h-3 w-3 rounded-full bg-amber-300" />
-            <span className="h-3 w-3 rounded-full bg-emerald-300" />
+          <div className="hero-card__accent absolute inset-x-0 top-0 h-1" />
+          <div className="hero-card__header">
+            <span>Applied intelligence</span>
+            <span>01 — 03</span>
           </div>
-          <div className="mt-8 space-y-4 font-mono text-sm text-slate-300">
-            <p>
-              <span className="text-cyan-300">const</span> developer = {'{'}
+          <OrbitScene />
+          <div className="hero-card__currently absolute bottom-6 left-6 right-6 rounded-lg p-4 text-sm text-slate-200">
+            <p className="font-semibold text-white">Currently studying</p>
+            <p className="mt-1">
+              {profile.education[0].degree} · {profile.education[0].status}
             </p>
-            <p className="pl-4">
-              name: <span className="text-white">&apos;{profile.name}&apos;</span>,
-            </p>
-            <p className="pl-4">
-              focus: <span className="text-white">&apos;Artificial Intelligence & Data Science&apos;</span>,
-            </p>
-            <p className="pl-4">
-              location: <span className="text-white">&apos;{profile.location}&apos;</span>,
-            </p>
-            <p className="pl-4">
-              focusArea: <span className="text-white">&apos;Data Analytics & Predictive Modeling&apos;</span>,
-            </p>
-            <p>{'};'}</p>
-          </div>
-          <div className="absolute bottom-6 left-6 right-6 rounded-lg border border-white/10 bg-white/5 p-4 text-sm text-slate-300">
-            <p className="font-semibold text-white">Currently</p>
-            <p className="mt-1">Pursuing B.Tech AI & DS, expected graduation in 2027.</p>
           </div>
         </motion.div>
       </div>
-      <a
-        href="#about"
-        className="focus-ring absolute bottom-6 left-1/2 hidden -translate-x-1/2 rounded-full border border-white/15 p-3 text-cyan-100 sm:inline-flex"
-        aria-label="Scroll to about section"
+      <button
+        className="focus-ring hero-discover absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] sm:inline-flex"
+        onClick={() => onNavigate('About')}
       >
-        <ArrowDown size={18} />
-      </a>
+        Discover the story
+        <ArrowDown size={15} />
+      </button>
     </section>
   );
 }

@@ -26,7 +26,7 @@ export default function CustomCursor() {
 
   return (
     <motion.div
-      className="pointer-events-none fixed z-[60] h-6 w-6 rounded-full border border-cyan-200/70 bg-cyan-200/10 mix-blend-screen"
+      className="pointer-events-none fixed z-[60] h-6 w-6 rounded-full border border-accent-200/70 bg-accent-200/10 mix-blend-screen"
       style={{ x: smoothX, y: smoothY }}
       aria-hidden="true"
     />

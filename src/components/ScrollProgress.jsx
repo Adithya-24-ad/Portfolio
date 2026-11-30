@@ -7,7 +7,7 @@ export default function ScrollProgress() {
   return (
     <div className="fixed left-0 top-0 z-50 h-1 w-full bg-slate-950/20" aria-hidden="true">
       <div
-        className="h-full bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500"
+        className="h-full bg-gradient-to-r from-accent-300 via-accent-400 to-coral-400"
         style={{ width: `${progress}%` }}
       />
     </div>
