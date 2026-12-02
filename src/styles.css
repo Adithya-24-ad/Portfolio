@@ -198,16 +198,49 @@ button {
 }
 
 .hero-card {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  position: relative;
+  isolation: isolate;
   border-color: rgba(190, 242, 100, 0.22);
+  transform-style: preserve-3d;
+}
+
+.hero-card::before,
+.project-card::after {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  content: '';
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--pointer-x) var(--pointer-y),
+    rgba(215, 255, 112, 0.16),
+    rgba(255, 128, 94, 0.07) 28%,
+    transparent 58%
+  );
+  transition: opacity 240ms ease;
+}
+
+.hero-card::before {
+  inset: 0;
+}
+
+.hero-card:hover::before,
+.project-card:hover::after {
+  opacity: 1;
 }
 
 .hero-card__accent {
+  z-index: 2;
   background: linear-gradient(90deg, var(--accent-strong), #a3e635, var(--coral));
 }
 
 .hero-card__currently {
+  z-index: 2;
   border: 1px solid rgba(190, 242, 100, 0.22);
   background: rgba(10, 15, 11, 0.96);
+  transform: translateZ(44px);
 }
 
 .hero-discover {
@@ -217,6 +250,8 @@ button {
 }
 
 .hero-card__header {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -225,6 +260,7 @@ button {
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  transform: translateZ(30px);
 }
 
 .hero-card__header span:last-child {
@@ -236,8 +272,8 @@ button {
   display: grid;
   min-height: 370px;
   place-items: center;
-  overflow: hidden;
   perspective: 900px;
+  transform-style: preserve-3d;
 }
 
 .orbit-scene__grid,
@@ -249,6 +285,10 @@ button {
     linear-gradient(90deg, rgba(190, 242, 100, 0.045) 1px, transparent 1px);
   background-size: 36px 36px;
   mask-image: radial-gradient(ellipse at center, #000 14%, transparent 76%);
+}
+
+.orbit-scene__grid {
+  transform: translateZ(-56px) rotateX(12deg) scale(1.08);
 }
 
 .orbit-track,
@@ -313,6 +353,20 @@ button {
   backdrop-filter: blur(12px);
 }
 
+.orbit-core {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 0 70px rgba(190, 242, 100, 0.12),
+    0 14px 0 -7px rgba(180, 218, 91, 0.18),
+    0 25px 0 -13px rgba(180, 218, 91, 0.1),
+    inset 0 0 30px rgba(255, 255, 255, 0.05);
+}
+
+.orbit-core svg {
+  filter: drop-shadow(0 5px 12px rgba(190, 242, 100, 0.4));
+  transform: translateZ(18px);
+}
+
 .orbit-float {
   position: absolute;
   z-index: 2;
@@ -358,6 +412,7 @@ button {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  transform: translateZ(24px);
 }
 
 .orbit-scene__index {
@@ -555,14 +610,23 @@ button {
 }
 
 .project-card {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
   border-color: rgba(190, 242, 100, 0.17);
   transform-style: preserve-3d;
   will-change: transform;
 }
 
+.project-card::after {
+  inset: 0;
+}
+
 .project-visual {
   position: relative;
+  z-index: 1;
   display: grid;
   height: 230px;
   place-items: center;
@@ -680,6 +744,8 @@ button {
 }
 
 .project-card__content {
+  position: relative;
+  z-index: 1;
   padding: 1.35rem;
 }
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import {
   Activity,
   ArrowDown,
@@ -38,16 +38,16 @@ function OrbitScene() {
       </motion.div>
       <motion.div
         className="orbit-core"
-        animate={reduceMotion ? undefined : { y: [0, -8, 0], rotate: [0, 3, 0] }}
+        animate={reduceMotion ? undefined : { y: [0, -8, 0], z: [54, 68, 54], rotate: [0, 3, 0] }}
         transition={reduceMotion ? undefined : { duration: 5, repeat: Infinity, ease: 'easeInOut' }}
       >
         <BrainCircuit size={42} strokeWidth={1.4} />
       </motion.div>
-      <motion.div className="orbit-float orbit-float--data" animate={reduceMotion ? undefined : { y: [0, -7, 0] }} transition={reduceMotion ? undefined : { duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
+      <motion.div className="orbit-float orbit-float--data" animate={reduceMotion ? undefined : { y: [0, -7, 0], z: [24, 34, 24] }} transition={reduceMotion ? undefined : { duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
         <Database size={16} />
         <span>DATA</span>
       </motion.div>
-      <motion.div className="orbit-float orbit-float--signal" animate={reduceMotion ? undefined : { y: [0, 6, 0] }} transition={reduceMotion ? undefined : { duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}>
+      <motion.div className="orbit-float orbit-float--signal" animate={reduceMotion ? undefined : { y: [0, 6, 0], z: [42, 30, 42] }} transition={reduceMotion ? undefined : { duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}>
         <Activity size={16} />
         <span>SIGNAL</span>
       </motion.div>
@@ -59,6 +59,29 @@ function OrbitScene() {
 
 export default function Hero({ onNavigate }) {
   const typed = useTypewriter(typeWords);
+  const reduceMotion = useReducedMotion();
+  const rotateX = useMotionValue(0);
+  const rotateY = useMotionValue(0);
+  const springX = useSpring(rotateX, { stiffness: 120, damping: 20 });
+  const springY = useSpring(rotateY, { stiffness: 120, damping: 20 });
+
+  const tiltCard = (event) => {
+    if (reduceMotion || event.pointerType !== 'mouse') return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+    rotateX.set((0.5 - y) * 8);
+    rotateY.set((x - 0.5) * 10);
+    event.currentTarget.style.setProperty('--pointer-x', `${x * 100}%`);
+    event.currentTarget.style.setProperty('--pointer-y', `${y * 100}%`);
+  };
+
+  const resetTilt = (event) => {
+    rotateX.set(0);
+    rotateY.set(0);
+    event.currentTarget.style.setProperty('--pointer-x', '50%');
+    event.currentTarget.style.setProperty('--pointer-y', '50%');
+  };
 
   return (
     <section className="hero-stage relative flex min-h-screen items-center overflow-hidden bg-mesh px-5 pb-16 pt-32 sm:px-8 lg:px-10">
@@ -152,6 +175,9 @@ export default function Hero({ onNavigate }) {
 
         <motion.div
           className="hero-card glass relative min-h-[520px] overflow-hidden rounded-lg p-6 sm:p-8"
+          style={{ rotateX: springX, rotateY: springY, transformPerspective: 1200 }}
+          onPointerMove={tiltCard}
+          onPointerLeave={resetTilt}
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.5 }}

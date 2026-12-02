@@ -70,11 +70,15 @@ function ProjectCard({ project }) {
     const y = (event.clientY - bounds.top) / bounds.height;
     rotateX.set((0.5 - y) * 7);
     rotateY.set((x - 0.5) * 8);
+    event.currentTarget.style.setProperty('--pointer-x', `${x * 100}%`);
+    event.currentTarget.style.setProperty('--pointer-y', `${y * 100}%`);
   };
 
-  const resetTilt = () => {
+  const resetTilt = (event) => {
     rotateX.set(0);
     rotateY.set(0);
+    event.currentTarget.style.setProperty('--pointer-x', '50%');
+    event.currentTarget.style.setProperty('--pointer-y', '50%');
   };
 
   return (
