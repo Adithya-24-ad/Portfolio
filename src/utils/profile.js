@@ -155,13 +155,10 @@ export const contactItems = [
 ];
 
 export const navItems = [
+  'Home',
   'About',
   'Skills',
   'Projects',
   'Experience',
-  'Education',
-  'Certifications',
-  'Achievements',
-  'Resume',
   'Contact',
 ];

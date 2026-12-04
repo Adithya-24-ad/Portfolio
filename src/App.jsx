@@ -1,90 +1,63 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import About from './components/About';
 import Contact from './components/Contact';
-import CustomCursor from './components/CustomCursor';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
 import Navbar from './components/Navbar';
 import Projects from './components/Projects';
 import Resume from './components/Resume';
+import ScrollProgress from './components/ScrollProgress';
 import Skills from './components/Skills';
 import { Achievements, Certifications } from './components/SimpleListSection';
 import { Education, Experience } from './components/Timeline';
 import { navItems } from './utils/profile';
 
-const sectionComponents = {
-  About,
-  Skills,
-  Projects,
-  Experience,
-  Education,
-  Certifications,
-  Achievements,
-  Resume,
-  Contact,
-};
-
 export default function App() {
-  const [activeSection, setActiveSection] = useState('Overview');
+  const [activeSection, setActiveSection] = useState('Home');
 
   const navigateTo = (section) => {
-    setActiveSection(section);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const target = document.getElementById(section.toLowerCase());
+    if (!target) return;
+    const top = target.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: Math.max(0, top - 96), behavior: 'smooth' });
   };
-  const ActiveComponent = sectionComponents[activeSection];
-  const activeIndex = navItems.indexOf(activeSection);
 
-  const renderPathControls = () => {
-    if (activeIndex < 0) return null;
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.getElementById(item.toLowerCase()))
+      .filter(Boolean);
 
-    return (
-      <nav className="path-controls" aria-label="Portfolio path controls">
-        <div className="path-controls__meta">
-          <span>Your path</span>
-          <span>Step {activeIndex + 1} of {navItems.length}</span>
-        </div>
-        <div
-          className="path-controls__track"
-          role="progressbar"
-          aria-label="Portfolio path progress"
-          aria-valuemin={1}
-          aria-valuemax={navItems.length}
-          aria-valuenow={activeIndex + 1}
-        >
-          <span style={{ width: `${((activeIndex + 1) / navItems.length) * 100}%` }} />
-        </div>
-        <div className="path-controls__actions">
-          <button
-            className="path-control path-control--back"
-            onClick={() => navigateTo(activeIndex === 0 ? 'Overview' : navItems[activeIndex - 1])}
-          >
-            <span aria-hidden="true">←</span>
-            {activeIndex === 0 ? 'Overview' : navItems[activeIndex - 1]}
-          </button>
-          <button
-            className="path-control path-control--next"
-            onClick={() => navigateTo(navItems[(activeIndex + 1) % navItems.length])}
-          >
-            {activeIndex === navItems.length - 1 ? 'Back to About' : navItems[activeIndex + 1]}
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </nav>
+    const observer = new window.IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visibleSections[0]) {
+          setActiveSection(visibleSections[0].target.id[0].toUpperCase() + visibleSections[0].target.id.slice(1));
+        }
+      },
+      { rootMargin: '-20% 0px -60% 0px', threshold: [0, 0.15, 0.35, 0.6] },
     );
-  };
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="app-shell">
-      <CustomCursor />
+      <ScrollProgress />
       <Navbar activeSection={activeSection} onNavigate={navigateTo} />
-      <main className="portfolio-stage">
-        <div
-          key={activeSection}
-          className="stage-content"
-        >
-          {ActiveComponent ? <ActiveComponent /> : <Hero onNavigate={navigateTo} />}
-          {renderPathControls()}
-        </div>
+      <main>
+        <Hero onNavigate={navigateTo} />
+        <About />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Education />
+        <Certifications />
+        <Achievements />
+        <Resume />
+        <Contact />
       </main>
       <Footer />
     </div>

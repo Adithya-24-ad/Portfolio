@@ -84,14 +84,7 @@ export default function Hero({ onNavigate }) {
   };
 
   return (
-    <section className="hero-stage relative flex min-h-screen items-center overflow-hidden bg-mesh px-5 pb-16 pt-32 sm:px-8 lg:px-10">
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] bg-[size:72px_72px] opacity-20" />
-      <motion.div
-        className="absolute right-10 top-28 hidden h-72 w-72 rounded-full border border-accent-300/20 lg:block"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-        aria-hidden="true"
-      />
+    <section id="home" className="hero-stage relative flex min-h-screen items-center overflow-hidden px-5 pb-16 pt-32 sm:px-8 lg:px-10">
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_.85fr]">
         <motion.div
           initial={{ opacity: 0, y: 36 }}

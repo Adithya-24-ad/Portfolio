@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { navItems, profile } from '../utils/profile';
@@ -22,13 +22,13 @@ export default function Navbar({ activeSection, onNavigate }) {
       <nav className="glass site-nav mx-auto flex max-w-7xl items-center justify-between rounded-lg px-4 py-3">
         <button
           className="focus-ring brand-mark text-left text-sm font-bold text-white"
-          onClick={() => goTo('Overview')}
-          aria-label={`${profile.name}, back to overview`}
+          onClick={() => goTo('Home')}
+          aria-label={`${profile.name}, back to home`}
         >
           <span className="brand-mark__dot" aria-hidden="true" />
           {profile.name}
         </button>
-        <div className="nav-path hidden items-center gap-1 lg:flex" aria-label="Portfolio sections">
+        <div className="nav-path hidden items-center gap-1 lg:flex" role="group" aria-label="Portfolio sections">
           {navItems.map((item) => (
             <button
               key={item}
@@ -51,31 +51,30 @@ export default function Navbar({ activeSection, onNavigate }) {
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </nav>
-      {open && (
-        <div className="glass mobile-nav mx-auto mt-2 grid max-w-7xl gap-1 rounded-lg p-2 lg:hidden">
-          <button
-            className={`focus-ring rounded-md px-3 py-3 text-left text-sm font-medium ${
-              activeSection === 'Overview' ? 'nav-path__item--active' : 'text-slate-200'
-            }`}
-            onClick={() => goTo('Overview')}
-            aria-current={activeSection === 'Overview' ? 'page' : undefined}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="glass mobile-nav mx-auto mt-2 grid max-w-7xl gap-1 rounded-lg p-2 lg:hidden"
+            initial={{ opacity: 0, y: -8, height: 0 }}
+            animate={{ opacity: 1, y: 0, height: 'auto' }}
+            exit={{ opacity: 0, y: -8, height: 0 }}
+            transition={{ duration: 0.2 }}
           >
-            Overview
-          </button>
-          {navItems.map((item) => (
-            <button
-              key={item}
-              className={`focus-ring rounded-md px-3 py-3 text-left text-sm font-medium ${
-                activeSection === item ? 'nav-path__item--active' : 'text-slate-200'
-              }`}
-              onClick={() => goTo(item)}
-              aria-current={activeSection === item ? 'page' : undefined}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-      )}
+            {navItems.map((item) => (
+              <button
+                key={item}
+                className={`focus-ring rounded-md px-3 py-3 text-left text-sm font-medium ${
+                  activeSection === item ? 'nav-path__item--active' : 'text-slate-200'
+                }`}
+                onClick={() => goTo(item)}
+                aria-current={activeSection === item ? 'page' : undefined}
+              >
+                {item}
+              </button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }
